@@ -1,0 +1,2268 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Ally Portfolio</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ally Loi · 作品集</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* ----- reset & yellow-toned green palette ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-main: #f5f7ea;
+      --bg-card: #ffffff;
+      --bg-section: #edf0dc;
+      --text-primary: #2d3a2d;
+      --text-secondary: #4a5a4a;
+      --text-light: #7a8a7a;
+      --green-yellow: #a8c97a;
+      --green-yellow-dark: #8ab060;
+      --green-yellow-deep: #6a9048;
+      --green-yellow-light: #c4e09a;
+      --green-yellow-pastel: #dcecc4;
+      --green-yellow-pale: #eef4dc;
+      --earth-warm: #d4b89a;
+      --earth-warm-light: #e8d4c0;
+      --sunny: #f0d86a;
+      --sunny-light: #f5e8a0;
+      --coral: #d48a7a;
+      --border-color: #d4ddc4;
+      --soft-shadow: 0 8px 30px rgba(138, 192, 96, 0.12);
+      --hover-shadow: 0 12px 40px rgba(138, 192, 96, 0.20);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+      --font-body: 'Poppins', sans-serif;
+      --transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.7;
+      padding: 0 2rem;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 10% 20%, rgba(168, 201, 122, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(240, 216, 106, 0.06) 0%, transparent 40%);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* ----- accent elements ----- */
+    .art-emoji {
+      display: inline-block;
+      font-size: 1rem;
+      margin-right: 4px;
+      color: var(--green-yellow-dark);
+      opacity: 0.8;
+    }
+
+    /* ----- header ----- */
+    .site-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      padding: 1.2rem 0 0.2rem;
+      position: relative;
+      border-bottom: 2px dashed var(--green-yellow-light);
+      margin-bottom: 0.5rem;
+      transition: background 0.3s ease, padding 0.3s ease;
+      border-radius: 0;
+    }
+
+    .site-header.scrolled {
+      background: rgba(245, 247, 234, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 0.8rem 0 0.4rem;
+      border-bottom: 2px solid var(--green-yellow-light);
+    }
+
+    /* ----- Menu Container ----- */
+    .menu-container {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      width: 100%;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    /* ----- Language Toggle Button ----- */
+    .lang-toggle {
+      background: var(--bg-card);
+      border: 2px solid var(--green-yellow-light);
+      border-radius: 40px;
+      font-size: 0.8rem;
+      padding: 0.4rem 1.2rem;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      font-family: var(--font-body);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 10;
+      letter-spacing: 0.3px;
+    }
+
+    .lang-toggle i {
+      color: var(--green-yellow-dark);
+      transition: var(--transition);
+    }
+
+    .lang-toggle:hover {
+      background: var(--green-yellow-dark);
+      color: white;
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--green-yellow-dark);
+    }
+
+    .lang-toggle:hover i {
+      color: white;
+    }
+
+    /* ----- Expandable Menu Toggle Button (Hamburger) ----- */
+    .menu-toggle {
+      background: var(--bg-card);
+      border: 2px solid var(--green-yellow-light);
+      border-radius: 40px;
+      font-size: 1.2rem;
+      padding: 0.3rem 1rem;
+      box-shadow: var(--soft-shadow);
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      font-family: var(--font-body);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 10;
+      line-height: 1;
+    }
+
+    .menu-toggle:hover {
+      background: var(--green-yellow-dark);
+      color: white;
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--green-yellow-dark);
+    }
+
+    .menu-toggle.active {
+      background: var(--green-yellow-dark);
+      color: white;
+      border-color: var(--green-yellow-dark);
+    }
+
+    /* Hamburger icon styling */
+    .hamburger-icon {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 2px 0;
+    }
+
+    .hamburger-icon span {
+      display: block;
+      width: 18px;
+      height: 2.5px;
+      background: var(--text-secondary);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+
+    .menu-toggle:hover .hamburger-icon span {
+      background: white;
+    }
+
+    .menu-toggle.active .hamburger-icon span {
+      background: white;
+    }
+
+    .menu-toggle.active .hamburger-icon span:nth-child(1) {
+      transform: rotate(45deg) translate(4px, 4px);
+    }
+
+    .menu-toggle.active .hamburger-icon span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .menu-toggle.active .hamburger-icon span:nth-child(3) {
+      transform: rotate(-45deg) translate(4px, -4px);
+    }
+
+    /* ----- Expandable Navigation ----- */
+    .expandable-nav {
+      width: 100%;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.3s ease, padding 0.3s ease;
+      opacity: 0;
+      margin-top: 0;
+      background: var(--bg-card);
+      border-radius: 20px;
+      padding: 0 1.2rem;
+      box-shadow: var(--soft-shadow);
+      border: 2px solid var(--green-yellow-light);
+    }
+
+    .expandable-nav.open {
+      max-height: 600px;
+      opacity: 1;
+      margin-top: 0.6rem;
+      padding: 0.6rem 1.2rem;
+    }
+
+    .expandable-nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.2rem 0.8rem;
+      padding: 0.5rem 0;
+    }
+
+    .expandable-nav ul li a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      transition: var(--transition);
+      font-size: 0.9rem;
+      display: inline-block;
+      font-family: var(--font-body);
+      letter-spacing: 0.3px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .expandable-nav ul li a:hover {
+      background: var(--green-yellow-pastel);
+      color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .expandable-nav ul li a.active-link {
+      background: var(--green-yellow-dark);
+      color: white;
+      box-shadow: 0 4px 16px rgba(138, 192, 96, 0.3);
+    }
+
+    /* ----- tab system ----- */
+    .section, .hero {
+      display: none !important;
+      animation: fadeRise 0.4s ease forwards;
+    }
+
+    .section.active-tab, .hero.active-tab {
+      display: block !important;
+    }
+
+    @keyframes fadeRise {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ----- hero ----- */
+    .hero {
+      padding: 1.5rem 0 2rem;
+    }
+
+    .hero-content {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2.5rem;
+      box-shadow: var(--soft-shadow);
+      border: 2px solid var(--green-yellow-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content::before {
+      content: "✦ ✦ ✦";
+      font-size: 2.5rem;
+      position: absolute;
+      bottom: -5px;
+      right: 10px;
+      opacity: 0.05;
+      transform: rotate(-4deg);
+      pointer-events: none;
+      letter-spacing: 12px;
+      color: var(--green-yellow-dark);
+    }
+
+    .hero-content::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-yellow-deep), var(--green-yellow-dark), var(--sunny));
+      border-radius: 24px 24px 0 0;
+    }
+
+    .hero-content h1 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      letter-spacing: 0.5px;
+    }
+
+    .name-and-photo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 0.3rem 0 0.8rem;
+    }
+
+    .name-text h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+      font-family: var(--font-body);
+      letter-spacing: -0.5px;
+    }
+
+    .name-text h2 small {
+      font-size: 1.6rem;
+      color: var(--green-yellow-dark);
+      font-weight: 400;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      background: var(--bg-main);
+      display: inline-block;
+      padding: 0.15rem 1.4rem;
+      border-radius: 40px;
+      margin-top: 0.1rem;
+      border: 2px solid var(--green-yellow-light);
+      font-family: var(--font-body);
+      letter-spacing: 0.3px;
+    }
+
+    /* ----- Profile Photo ----- */
+    .profile-photo-wrapper {
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .profile-photo {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background-color: var(--green-yellow-light);
+      background-image: url('https://i.postimg.cc/HnDR2D1k/headshot.png');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 8px 24px rgba(138, 192, 96, 0.15);
+      border: 4px solid white;
+      transition: var(--transition);
+      outline: 3px solid var(--green-yellow-light);
+    }
+
+    .profile-photo-wrapper:hover .profile-photo {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 12px 32px rgba(138, 192, 96, 0.25);
+      outline-color: var(--green-yellow-dark);
+    }
+
+    .profile-photo-wrapper .click-hint {
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      color: var(--text-light);
+      background: var(--bg-card);
+      padding: 0.15rem 0.8rem;
+      border-radius: 20px;
+      border: 1px solid var(--green-yellow-light);
+      white-space: nowrap;
+      opacity: 0;
+      transition: var(--transition);
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    .profile-photo-wrapper:hover .click-hint {
+      opacity: 1;
+      bottom: -10px;
+    }
+
+    /* ----- Global Lightbox / Modal for all images ----- */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(10px);
+      z-index: 99999;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      border: 3px solid white;
+      object-fit: contain;
+      animation: scaleIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: default;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      font-size: 2.8rem;
+      color: white;
+      cursor: pointer;
+      transition: var(--transition);
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+      z-index: 100000;
+      opacity: 0.8;
+    }
+
+    .lightbox-close:hover {
+      transform: rotate(90deg) scale(1.15);
+      color: var(--green-yellow-light);
+      opacity: 1;
+    }
+
+    .lightbox-caption {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      text-align: center;
+      max-width: 80%;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes scaleIn {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+    }
+
+    /* ----- Buttons ----- */
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.8rem;
+      font-weight: 500;
+      border-radius: 40px;
+      text-decoration: none;
+      background: var(--green-yellow-dark);
+      color: white;
+      box-shadow: 0 4px 16px rgba(138, 192, 96, 0.3);
+      transition: var(--transition);
+      border: 2px solid transparent;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 28px rgba(138, 192, 96, 0.4);
+      background: var(--green-yellow-deep);
+      border-color: var(--sunny);
+    }
+
+    .btn-outline {
+      background: transparent;
+      box-shadow: none;
+      color: var(--text-secondary);
+      border: 2px solid var(--green-yellow-light);
+    }
+
+    .btn-outline:hover {
+      background: var(--green-yellow-pastel);
+      color: var(--text-primary);
+      border-color: var(--green-yellow-dark);
+      box-shadow: none;
+    }
+
+    /* ----- section titles ----- */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+      padding-bottom: 0.2rem;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+      letter-spacing: 0.5px;
+      border-bottom: 4px solid var(--green-yellow-light);
+      position: relative;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .section-title::after {
+      content: " ✦";
+      font-size: 1.2rem;
+      color: var(--sunny);
+      opacity: 0.7;
+    }
+
+    /* ----- about ----- */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      background: var(--bg-card);
+      padding: 2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--soft-shadow);
+      border: 2px solid var(--green-yellow-light);
+    }
+
+    .about-text .intro {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: var(--green-yellow-dark);
+      font-family: var(--font-body);
+    }
+
+    .about-text p {
+      margin: 0.6rem 0;
+      color: var(--text-secondary);
+      opacity: 0.9;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .personal-statement {
+      background: var(--bg-main);
+      border-left: 4px solid var(--sunny);
+      padding: 1rem 1.4rem;
+      border-radius: var(--radius-sm);
+      margin-top: 1rem;
+    }
+
+    .personal-statement h3 {
+      color: var(--green-yellow-deep);
+      font-weight: 600;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .personal-statement p {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .detail-card {
+      background: var(--bg-main);
+      padding: 1.2rem 1.4rem;
+      border-radius: var(--radius-md);
+      transition: var(--transition);
+      border: 2px solid var(--green-yellow-light);
+      position: relative;
+    }
+
+    .detail-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow);
+      border-color: var(--green-yellow-dark);
+    }
+
+    .detail-card i {
+      font-size: 1.6rem;
+      color: var(--green-yellow-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .detail-card h3 {
+      font-weight: 500;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .detail-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      opacity: 0.85;
+      font-family: var(--font-body);
+    }
+
+    /* ----- portfolio ----- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      transition: var(--transition);
+      border: 2px solid var(--green-yellow-light);
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: var(--green-yellow-dark);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .project-card::after {
+      content: "✦";
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 0.8rem;
+      color: var(--green-yellow-dark);
+      opacity: 0.6;
+    }
+
+    .project-image {
+      height: 200px;
+      background: var(--bg-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background-color: var(--bg-main);
+      overflow: hidden;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .project-image img:hover {
+      transform: scale(1.05);
+    }
+
+    .project-content {
+      padding: 1rem 1.2rem 1.2rem;
+    }
+
+    .project-content h3 {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+
+    .project-meta {
+      font-size: 0.7rem;
+      background: var(--green-yellow-pastel);
+      display: inline-block;
+      padding: 0.05rem 0.8rem;
+      border-radius: 30px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin: 0.2rem 0;
+      font-family: var(--font-body);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Social Links in portfolio */
+    .social-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.8rem;
+      background: var(--bg-card);
+      border: 2px solid var(--green-yellow-light);
+      border-radius: 40px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .social-link:hover {
+      background: var(--green-yellow-dark);
+      color: white;
+      border-color: var(--green-yellow-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow);
+    }
+
+    .social-link i {
+      font-size: 1.2rem;
+      transition: var(--transition);
+    }
+
+    .social-link:hover i {
+      color: white;
+    }
+
+    .social-link.instagram i {
+      color: var(--green-yellow-dark);
+    }
+
+    .social-link.tiktok i {
+      color: var(--green-yellow-dark);
+    }
+
+    /* ----- experience ----- */
+    .experience-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .experience-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      box-shadow: var(--soft-shadow);
+      transition: var(--transition);
+      border-left: 4px solid var(--sunny);
+      border: 2px solid var(--green-yellow-light);
+      border-left-width: 4px;
+    }
+
+    .experience-card:hover {
+      transform: translateX(6px);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--green-yellow-dark);
+    }
+
+    .experience-icon {
+      font-size: 1.8rem;
+      color: var(--green-yellow-dark);
+      min-width: 2.8rem;
+    }
+
+    .experience-content h3 {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+
+    .experience-period {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 0.8rem;
+      margin: 0.1rem 0 0.3rem;
+      font-family: var(--font-body);
+    }
+
+    .experience-content ul {
+      padding-left: 1rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+    }
+
+    .experience-content ul li {
+      margin: 0.2rem 0;
+    }
+
+    /* ----- Film & Editing Toggle in Experience ----- */
+    .film-toggle-btn {
+      background: none;
+      border: 2px solid var(--green-yellow-light);
+      color: var(--green-yellow-dark);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      transition: var(--transition);
+      background: var(--bg-main);
+      margin-top: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .film-toggle-btn:hover {
+      background: var(--green-yellow-dark);
+      color: white;
+      border-color: var(--green-yellow-dark);
+    }
+
+    .film-toggle-btn i {
+      transition: var(--transition);
+    }
+
+    .film-toggle-btn.active i {
+      transform: rotate(180deg);
+    }
+
+    .film-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.4s ease, padding 0.4s ease;
+      margin-top: 0;
+      padding: 0 0.5rem;
+    }
+
+    .film-content.open {
+      max-height: 600px;
+      opacity: 1;
+      margin-top: 1rem;
+      padding: 0.5rem;
+    }
+
+    .film-content .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .film-content .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .film-content .video-caption {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* ----- Student Union Poster (hidden initially) ----- */
+    .poster-section {
+      margin-top: 1rem;
+      padding: 1.5rem;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--green-yellow-light);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s ease, opacity 0.4s ease, padding 0.4s ease, margin 0.4s ease;
+      padding: 0 1.5rem;
+      margin-top: 0;
+    }
+
+    .poster-section.open {
+      max-height: 800px;
+      opacity: 1;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .poster-section h4 {
+      font-size: 1rem;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .poster-section img {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .poster-section img:hover {
+      transform: scale(1.02);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .poster-section .poster-caption {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    .expand-btn {
+      background: none;
+      border: none;
+      color: var(--green-yellow-dark);
+      font-weight: 600;
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      transition: var(--transition);
+      background: var(--bg-main);
+      border: 2px solid var(--green-yellow-light);
+      margin-top: 0.5rem;
+    }
+
+    .expand-btn:hover {
+      background: var(--green-yellow-dark);
+      color: white;
+      border-color: var(--green-yellow-dark);
+    }
+
+    .expand-btn i {
+      margin-left: 0.5rem;
+      transition: var(--transition);
+    }
+
+    .expand-btn.active i {
+      transform: rotate(180deg);
+    }
+
+    /* ----- awards & images ----- */
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .award-card {
+      background: var(--bg-card);
+      padding: 1.2rem 1rem;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: var(--transition);
+      border: 2px solid var(--green-yellow-light);
+      position: relative;
+    }
+
+    .award-card:hover {
+      border-color: var(--green-yellow-dark);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .certificate-icon {
+      font-size: 2rem;
+      color: var(--green-yellow-dark);
+      background: var(--bg-main);
+      padding: 0.4rem;
+      border-radius: 50%;
+      margin-bottom: 0.3rem;
+    }
+
+    .award-content h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0.2rem 0;
+      font-family: var(--font-body);
+      color: var(--text-primary);
+    }
+
+    .award-meta {
+      font-size: 0.75rem;
+      color: var(--text-light);
+      font-family: var(--font-body);
+    }
+
+    /* ----- Achievement Images Grid (organized by date) ----- */
+    .achievement-image-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .achievement-image-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--soft-shadow);
+      border: 2px solid var(--green-yellow-light);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .achievement-image-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: var(--hover-shadow);
+      border-color: var(--green-yellow-dark);
+    }
+
+    .achievement-image-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .achievement-image-card:hover img {
+      filter: brightness(0.95);
+    }
+
+    .achievement-image-card .caption {
+      padding: 0.8rem 1rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: center;
+      font-weight: 500;
+      background: var(--bg-main);
+      border-top: 1px solid var(--green-yellow-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .achievement-image-card .caption .title {
+      flex: 1;
+    }
+
+    .achievement-image-card .date {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      font-weight: 400;
+      background: var(--bg-card);
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    /* ----- contact ----- */
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      background: var(--bg-card);
+      padding: 2rem 2.2rem;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--soft-shadow);
+      border: 2px solid var(--green-yellow-light);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0.8rem 0;
+    }
+
+    .contact-item i {
+      font-size: 1.3rem;
+      color: var(--green-yellow-dark);
+      width: 2rem;
+      text-align: center;
+    }
+
+    .contact-item a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 400;
+      border-bottom: 2px dotted transparent;
+      font-family: var(--font-body);
+      transition: var(--transition);
+    }
+
+    .contact-item a:hover {
+      color: var(--green-yellow-dark);
+      border-bottom-color: var(--green-yellow-dark);
+    }
+
+    .contact-item p {
+      font-family: var(--font-body);
+      color: var(--text-secondary);
+    }
+
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border-radius: 30px;
+      border: 2px solid var(--green-yellow-light);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      background: var(--bg-main);
+      transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--green-yellow-dark);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(138, 192, 96, 0.08);
+    }
+
+    .form-group textarea {
+      border-radius: 16px;
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    /* ----- footer ----- */
+    .footer {
+      text-align: center;
+      padding: 1.5rem 0 1rem;
+      color: var(--text-light);
+      font-weight: 400;
+      border-top: 2px dashed var(--green-yellow-light);
+      margin-top: 1.5rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+    }
+
+    /* ----- responsive ----- */
+    @media (max-width: 780px) {
+      .about-content,
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+      .name-text h2 {
+        font-size: 2.5rem;
+      }
+      .hero-content {
+        padding: 1.6rem;
+      }
+      .experience-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .section-title {
+        font-size: 1.3rem;
+      }
+      body {
+        padding: 0 1rem;
+      }
+      .expandable-nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.2rem;
+      }
+      .expandable-nav ul li a {
+        width: 100%;
+        text-align: center;
+      }
+      .expandable-nav.open {
+        max-height: 400px;
+      }
+      .menu-container {
+        justify-content: space-between;
+      }
+      .profile-photo {
+        width: 120px;
+        height: 120px;
+      }
+      .profile-photo-wrapper .click-hint {
+        font-size: 0.55rem;
+        padding: 0.1rem 0.6rem;
+      }
+      .achievement-image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+      .achievement-image-card img {
+        height: 150px;
+      }
+      .lightbox-close {
+        top: 20px;
+        right: 20px;
+        font-size: 2.2rem;
+      }
+      .lightbox-caption {
+        font-size: 0.8rem;
+        padding: 0.4rem 1rem;
+        bottom: 25px;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+      .project-image {
+        height: 150px;
+      }
+      .social-links {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .profile-photo {
+        width: 100px;
+        height: 100px;
+      }
+      .name-and-photo {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .name-text {
+        text-align: center;
+      }
+      .menu-toggle {
+        font-size: 1rem;
+        padding: 0.25rem 0.8rem;
+      }
+      .lang-toggle {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.8rem;
+      }
+      .expandable-nav ul li a {
+        font-size: 0.8rem;
+        padding: 0.25rem 0.6rem;
+      }
+      .expandable-nav.open {
+        max-height: 350px;
+      }
+      .lightbox-close {
+        top: 15px;
+        right: 15px;
+        font-size: 1.8rem;
+      }
+      .profile-photo-wrapper .click-hint {
+        font-size: 0.5rem;
+        padding: 0.05rem 0.5rem;
+      }
+      .achievement-image-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .achievement-image-card img {
+        height: 120px;
+      }
+      .achievement-image-card .caption {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.6rem;
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+      .lightbox-caption {
+        font-size: 0.7rem;
+        padding: 0.3rem 0.8rem;
+        bottom: 15px;
+        max-width: 90%;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+      }
+      .project-image {
+        height: 180px;
+      }
+      .social-links {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .social-link {
+        justify-content: center;
+      }
+    }
+
+    /* ----- print styles ----- */
+    @media print {
+      .site-header {
+        border-bottom: 1px solid #ccc;
+      }
+      .expandable-nav {
+        max-height: none !important;
+        opacity: 1 !important;
+        padding: 0.6rem 1.2rem !important;
+        border: 1px solid #ccc;
+      }
+      .menu-toggle,
+      .lang-toggle {
+        display: none;
+      }
+      .section, .hero {
+        display: block !important;
+        page-break-inside: avoid;
+      }
+      .hero-content {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+      .btn {
+        background: #ccc !important;
+        color: #333 !important;
+        box-shadow: none !important;
+      }
+      .profile-photo {
+        border: 1px solid #ccc;
+      }
+      .lightbox {
+        display: none !important;
+      }
+      .poster-section {
+        max-height: none !important;
+        opacity: 1 !important;
+        padding: 1.5rem !important;
+        margin-top: 1rem !important;
+        overflow: visible !important;
+      }
+      .film-content {
+        max-height: none !important;
+        opacity: 1 !important;
+        margin-top: 1rem !important;
+        padding: 0.5rem !important;
+        overflow: visible !important;
+      }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: var(--green-yellow-light);
+      color: var(--text-primary);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--green-yellow-light);
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--green-yellow-dark);
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="mainHeader">
+  <div class="menu-container">
+    <button class="lang-toggle" id="langToggle" aria-label="Toggle language">
+      <i class="fas fa-globe"></i> <span id="langLabel">EN</span>
+    </button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      <span class="hamburger-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
+  <nav class="expandable-nav" id="expandableNav">
+    <ul>
+      <li><a href="#hero" class="active-link" data-en="Home" data-zh="首頁">Home</a></li>
+      <li><a href="#about" data-en="About" data-zh="關於我">About</a></li>
+      <li><a href="#portfolio" data-en="Portfolio" data-zh="作品集">Portfolio</a></li>
+      <li><a href="#experience" data-en="Experience" data-zh="經歷">Experience</a></li>
+      <li><a href="#awards" data-en="Achievements" data-zh="成就">Achievements</a></li>
+      <li><a href="#contact" data-en="Contact" data-zh="聯絡">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="hero active-tab">
+  <div class="hero-content">
+    <h1><span class="art-emoji">✦</span> <span data-en="Hello, I'm" data-zh="哈囉，我是">Hello, I'm</span></h1>
+    <div class="name-and-photo">
+      <div class="name-text">
+        <h2>Ally Loi <small>✦</small></h2>
+        <p class="tagline" data-en="illustrator · animator · storyteller" data-zh="插畫家 · 動畫師 · 故事創作者">illustrator · animator · storyteller</p>
+      </div>
+      <div class="profile-photo-wrapper" id="profileWrapper">
+        <div class="profile-photo" id="profilePhoto"></div>
+        <span class="click-hint">點擊放大 ✦</span>
+      </div>
+    </div>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn" data-en="View my work" data-zh="瀏覽作品"><i class="fas fa-palette"></i> <span>View my work</span></a>
+      <a href="#contact" class="btn btn-outline" data-en="Let's connect" data-zh="聯繫我"><i class="fas fa-pen-fancy"></i> <span>Let's connect</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL LIGHTBOX -->
+<div class="lightbox" id="globalLightbox">
+  <button class="lightbox-close" id="globalLightboxClose">&times;</button>
+  <img class="lightbox-content" id="globalLightboxImg" src="" alt="Enlarged view" />
+  <div class="lightbox-caption" id="globalLightboxCaption"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section container">
+  <h2 class="section-title" data-en="about me" data-zh="關於我">about me</h2>
+  <div class="about-content">
+    <div class="about-text">
+      <p class="intro"><span class="art-emoji">◆</span> <span data-en="I am a passionate visual storyteller who brings ideas to life through digital illustration, animation, and narrative design." data-zh="我是一位充滿熱情的視覺故事創作者，透過數位插畫、動畫和敘事設計，將腦海中的想法化為生動的藝術作品。">I am a passionate visual storyteller who brings ideas to life through digital illustration, animation, and narrative design.</span></p>
+      <p data-en="My skillset encompasses character design, digital artwork, and 2D frame-by-frame asset creation. I believe that great art is rooted in great storytelling. My background in public speaking, competitive performance, and recitation heavily informs my art, allowing me to craft compelling narratives, expressive characters, and engaging storyboards built for impact." data-zh="我的專業涵蓋角色設計、數位藝術創作，以及 2D 逐格動畫資產製作。我相信，好的藝術作品源於動人的故事。我過去在公開演說、競賽表演和朗誦的經驗，深深影響了我的創作風格，讓我能打造出富有感染力、角色鮮明且節奏明快的分鏡與敘事。">My skillset encompasses character design, digital artwork, and 2D frame-by-frame asset creation. I believe that great art is rooted in great storytelling. My background in public speaking, competitive performance, and recitation heavily informs my art, allowing me to craft compelling narratives, expressive characters, and engaging storyboards built for impact.</p>
+      <div class="personal-statement">
+        <h3 data-en="creative vision" data-zh="創作理念"><span class="art-emoji">✧</span> creative vision</h3>
+        <p data-en='"I am eager to merge my love for storytelling with digital illustration and animation—managing creative projects from concept to completion, and delivering polished, narrative-driven art that resonates with audiences."' data-zh='"我渴望將我對說故事的熱情與數位插畫和動畫結合——從概念發想到作品完成，全程參與創意專案的管理，並產出精緻、以敘事為核心、能引起觀眾共鳴的藝術作品。"'>"I am eager to merge my love for storytelling with digital illustration and animation—managing creative projects from concept to completion, and delivering polished, narrative-driven art that resonates with audiences."</p>
+      </div>
+    </div>
+    <div class="about-details">
+      <div class="detail-card">
+        <i class="fas fa-paint-brush"></i>
+        <h3 data-en="software focus" data-zh="主要軟體">software focus</h3>
+        <p data-en="Clip Studio Paint, Photoshop, Illustrator, Krita, Blender" data-zh="Clip Studio Paint, Photoshop, Illustrator, Krita, Blender">Clip Studio Paint, Photoshop, Illustrator, Krita, Blender</p>
+      </div>
+      <div class="detail-card">
+        <i class="fas fa-comment-dots"></i>
+        <h3 data-en="language & fluency" data-zh="語言能力">language & fluency</h3>
+        <p data-en="English (Proficient), Cantonese (Native), Mandarin (Fluent)" data-zh="英文（精通）、粵語（母語）、普通話（流利）">English (Proficient), Cantonese (Native), Mandarin (Fluent)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section container" style="background-color: #edf0dc; border-radius: 24px; padding: 2rem 1.5rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+    <h2 class="section-title" style="margin-bottom: 0;" data-en="featured works" data-zh="精選作品">featured works</h2>
+    <div class="social-links">
+      <a href="https://www.instagram.com/nekoyaki.rei/" target="_blank" rel="noopener noreferrer" class="social-link instagram">
+        <i class="fab fa-instagram"></i> @nekoyaki.rei
+      </a>
+      <a href="https://www.tiktok.com/@nekoyaki.rei" target="_blank" rel="noopener noreferrer" class="social-link tiktok">
+        <i class="fab fa-tiktok"></i> @nekoyaki.rei
+      </a>
+    </div>
+  </div>
+  
+  <div class="projects-grid">
+    <!-- Style Study: Blocking in Colors/Lineless -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/SQT60Ltw/lineless-miku.png" alt="Style Study: Blocking in Colors/Lineless" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/SQT60Ltw/lineless-miku.png" data-caption="Style Study: Blocking in Colors/Lineless">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Style Study: Blocking in Colors/Lineless" data-zh="風格研究：色彩分塊／無線繪"><span class="art-emoji">✧</span> Style Study: Blocking in Colors/Lineless</h3>
+        <p class="project-meta" data-en="style study" data-zh="風格研究">style study</p>
+      </div>
+    </div>
+    
+    <!-- Character Design -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/W1fChJzT/image-2026-06-28-175647712.png" alt="Character Design" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/W1fChJzT/image-2026-06-28-175647712.png" data-caption="Character Design">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Character Design" data-zh="角色設計"><span class="art-emoji">✦</span> Character Design</h3>
+        <p class="project-meta" data-en="character design" data-zh="角色設計">character design</p>
+      </div>
+    </div>
+    
+    <!-- Portrait Study -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/hj3fYstD/image-2026-06-28-180120402.png" alt="Portrait Study" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/hj3fYstD/image-2026-06-28-180120402.png" data-caption="Portrait Study">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Portrait Study" data-zh="肖像研究"><span class="art-emoji">✧</span> Portrait Study</h3>
+        <p class="project-meta" data-en="portrait study" data-zh="肖像研究">portrait study</p>
+      </div>
+    </div>
+    
+    <!-- Gesture Study: Dynamic Pose Practice -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/tC65GSnn/image-2026-06-28-180350512.png" alt="Gesture Study: Dynamic Pose Practice" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/tC65GSnn/image-2026-06-28-180350512.png" data-caption="Gesture Study: Dynamic Pose Practice">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Gesture Study: Dynamic Pose Practice" data-zh="動態研究：姿勢練習"><span class="art-emoji">◆</span> Gesture Study: Dynamic Pose Practice</h3>
+        <p class="project-meta" data-en="gesture study" data-zh="動態研究">gesture study</p>
+      </div>
+    </div>
+    
+    <!-- Color Exploration -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/7PF393tk/image-2026-06-28-180512133.png" alt="Color Exploration" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/7PF393tk/image-2026-06-28-180512133.png" data-caption="Color Exploration">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Color Exploration" data-zh="色彩探索"><span class="art-emoji">✦</span> Color Exploration</h3>
+        <p class="project-meta" data-en="color study" data-zh="色彩研究">color study</p>
+      </div>
+    </div>
+    
+    <!-- Rendering Style Exploration -->
+    <div class="project-card">
+      <div class="project-image">
+        <img src="https://i.postimg.cc/k4VSFGxG/image-2026-06-28-180612216.png" alt="Rendering Style Exploration" loading="lazy" class="lightbox-trigger" data-img="https://i.postimg.cc/k4VSFGxG/image-2026-06-28-180612216.png" data-caption="Rendering Style Exploration">
+      </div>
+      <div class="project-content">
+        <h3 data-en="Rendering Style Exploration" data-zh="渲染風格探索"><span class="art-emoji">◆</span> Rendering Style Exploration</h3>
+        <p class="project-meta" data-en="rendering study" data-zh="渲染研究">rendering study</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section container">
+  <h2 class="section-title" data-en="creative experience" data-zh="創意經歷">creative experience</h2>
+  
+  <div class="experience-grid">
+    <!-- Film & Video Editing -->
+    <div class="experience-card" style="border-left-color: var(--green-yellow-dark);">
+      <div class="experience-icon"><i class="fas fa-film"></i></div>
+      <div class="experience-content">
+        <h3 data-en="Film & Video Editing" data-zh="影片製作與剪輯">Film & Video Editing</h3>
+        <p class="experience-period" data-en="Proficient in video production and post-production" data-zh="精通影片製作與後期剪輯">Proficient in video production and post-production</p>
+        <ul>
+          <li data-en="Skilled in video editing, color grading, and audio synchronization." data-zh="擅長影片剪輯、調色與音訊同步。">Skilled in video editing, color grading, and audio synchronization.</li>
+          <li data-en="Experienced in creating engaging narrative sequences and visual storytelling." data-zh="具備創作引人入勝的敘事序列與視覺說故事經驗。">Experienced in creating engaging narrative sequences and visual storytelling.</li>
+        </ul>
+        
+        <button class="film-toggle-btn" id="filmToggleBtn">
+          <span data-en="View sample project" data-zh="查看範例作品">View sample project</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <div class="film-content" id="filmContent">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/iQJgoVWHc_0" title="三輪車之旅 F5B Lori01 Paco14 Ally19" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+          </div>
+          <p class="video-caption" data-en="Tricycle Tour - Edited by Ally Loi" data-zh="三輪車之旅 - 剪輯：Ally Loi">Tricycle Tour - Edited by Ally Loi</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="experience-card">
+      <div class="experience-icon"><i class="fas fa-palette"></i></div>
+      <div class="experience-content">
+        <h3 data-en="Student Union (Art Department)" data-zh="學生會（美術部門）">Student Union (Art Department)</h3>
+        <p class="experience-period" data-en="St. Joseph Diocesan College | 2024 - 2026" data-zh="聖若瑟教區中學 | 2024 - 2026">St. Joseph Diocesan College | 2024 - 2026</p>
+        <ul>
+          <li data-en="Spearheaded visual designs, event branding, and artistic campaigns for school initiatives." data-zh="主導校園活動的視覺設計、活動品牌形象與藝術宣傳企劃。">Spearheaded visual designs, event branding, and artistic campaigns for school initiatives.</li>
+          <li data-en="Collaborated with peers to storyboard concepts and deliver production-ready artwork under tight deadlines." data-zh="與團隊合作構思分鏡，並在時限內完成可立即製作的藝術作品。">Collaborated with peers to storyboard concepts and deliver production-ready artwork under tight deadlines.</li>
+        </ul>
+        <button class="expand-btn" id="posterToggle" data-en="View poster design example" data-zh="查看海報設計範例">
+          <span data-en="View poster design example" data-zh="查看海報設計範例">View poster design example</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <div class="poster-section" id="posterSection">
+          <h4 data-en="Poster Design Example" data-zh="海報設計範例">Poster Design Example</h4>
+          <img src="https://i.postimg.cc/FsWy0b47/d267233042c6abdafad563e29328d46.jpg" alt="Student Union Poster" loading="lazy" class="lightbox-trigger" data-caption="Student Union Poster Design" />
+          <p class="poster-caption" data-en="Poster designed for school event branding and promotional campaign." data-zh="為校園活動品牌與宣傳企劃所設計的海報。">Poster designed for school event branding and promotional campaign.</p>
+        </div>
+      </div>
+    </div>
+    <div class="experience-card">
+      <div class="experience-icon"><i class="fas fa-laptop-code"></i></div>
+      <div class="experience-content">
+        <h3 data-en="AI & Digital Creation" data-zh="AI 與數位創作">AI & Digital Creation</h3>
+        <p class="experience-period" data-en="17th Macao-wide IT Competition | 2025" data-zh="第17屆澳門資訊科技競賽 | 2025">17th Macao-wide IT Competition | 2025</p>
+        <ul>
+          <li data-en="Awarded the Merit Prize in AI Creation." data-zh="榮獲 AI 創作類別優異獎。">Awarded the Merit Prize in AI Creation.</li>
+          <li data-en="Integrated 3D Programming and new technologies to push the boundaries of digital content generation." data-zh="結合 3D 程式設計與新興科技，探索數位內容創作的可能性。">Integrated 3D Programming and new technologies to push the boundaries of digital content generation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="experience-card">
+      <div class="experience-icon"><i class="fas fa-briefcase"></i></div>
+      <div class="experience-content">
+        <h3 data-en="Administrative & Support Roles" data-zh="行政與支援經歷">Administrative & Support Roles</h3>
+        <p class="experience-period" data-en="2024 - 2026" data-zh="2024 - 2026">2024 - 2026</p>
+        <ul>
+          <li data-en="Accounting Assistant (2025-2026): Applied high attention to detail and managed data via MS Excel (MOS Associate Certified)." data-zh="會計助理 (2025-2026): 以高度的細心與專注力，透過 MS Excel 進行數據管理（MOS 助理認證）。"><strong>Accounting Assistant (2025-2026):</strong> Applied high attention to detail and managed data via MS Excel (MOS Associate Certified).</li>
+          <li data-en="Mhair Salon (2024): Developed client communication and time-management skills in a fast-paced environment." data-zh="Mhair 沙龍 (2024)： 在快節奏的工作環境中，培養了客戶溝通與時間管理能力。"><strong>Mhair Salon (2024):</strong> Developed client communication and time-management skills in a fast-paced environment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards" class="section container" style="background-color: #edf0dc; border-radius: 24px; padding: 2rem 1.5rem;">
+  <h2 class="section-title" data-en="storytelling & communication awards" data-zh="說故事與溝通獎項">storytelling & communication awards</h2>
+  
+  <div class="awards-grid">
+    <div class="award-card">
+      <div class="award-image"><i class="fas fa-trophy certificate-icon"></i></div>
+      <div class="award-content">
+        <h3 data-en="Best Speaker Award" data-zh="最佳演講者獎">Best Speaker Award</h3>
+        <p class="award-meta" data-en="UMMUN Conference (2024)" data-zh="UMMUN 會議 (2024)">UMMUN Conference (2024)</p>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-image"><i class="fas fa-microphone certificate-icon"></i></div>
+      <div class="award-content">
+        <h3 data-en="English Solo Recitation — 2nd" data-zh="英語獨誦比賽 — 亞軍">English Solo Recitation — 2nd</h3>
+        <p class="award-meta" data-en="39th Senior (2024) & 38th Junior (2023)" data-zh="第39屆高中組 (2024) 及第38屆初中組 (2023)">39th Senior (2024) & 38th Junior (2023)</p>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-image"><i class="fas fa-theater-masks certificate-icon"></i></div>
+      <div class="award-content">
+        <h3 data-en="Theatresport Junior Comp." data-zh="劇場運動初中組競賽">Theatresport Junior Comp.</h3>
+        <p class="award-meta" data-en="3rd Place (2024)" data-zh="季軍 (2024)">3rd Place (2024)</p>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-image"><i class="fas fa-globe-asia certificate-icon"></i></div>
+      <div class="award-content">
+        <h3 data-en="Global & Community Engagement" data-zh="全球與社區參與">Global & Community Engagement</h3>
+        <p class="award-meta" data-en="SONMUN · UMMUN · Reading Volunteer" data-zh="SONMUN · UMMUN · 閱讀志工服務">SONMUN · UMMUN · Reading Volunteer</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 2rem;">
+    <h3 style="font-size: 1.2rem; font-weight: 600; color: var(--text-primary); margin-bottom: 1rem;" data-en="Achievement Highlights" data-zh="獎項與活動記錄">Achievement Highlights</h3>
+    <div class="achievement-image-grid">
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/gj170C4t/09b80e8cbc156dbb0d89312219ecfff.jpg" data-caption="SONMUN 2025">
+        <img src="https://i.postimg.cc/gj170C4t/09b80e8cbc156dbb0d89312219ecfff.jpg" alt="SONMUN 2025" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="SONMUN 2025" data-zh="SONMUN 2025">SONMUN 2025</span>
+          <span class="date">2025</span>
+        </div>
+      </div>
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/4xvhBzC7/image-2026-06-28-172444458.png" data-caption="Excel Certificate">
+        <img src="https://i.postimg.cc/4xvhBzC7/image-2026-06-28-172444458.png" alt="Excel Certificate" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="Excel Certificate" data-zh="Excel 認證">Excel Certificate</span>
+          <span class="date">2025</span>
+        </div>
+      </div>
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/XYg02vsv/642f030d12ee07802d9f4b4cb4f8b29.jpg" data-caption="Top 5 Speaker">
+        <img src="https://i.postimg.cc/XYg02vsv/642f030d12ee07802d9f4b4cb4f8b29.jpg" alt="Top 5 Speaker" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="Top 5 Speaker" data-zh="最佳演講者前五名">Top 5 Speaker</span>
+          <span class="date">2024</span>
+        </div>
+      </div>
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/Nf5YjYfY/496248f2fa371ae98d3c7a867c1e908.jpg" data-caption="Debate Champion">
+        <img src="https://i.postimg.cc/Nf5YjYfY/496248f2fa371ae98d3c7a867c1e908.jpg" alt="Debate Champion" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="Debate Champion" data-zh="辯論冠軍">Debate Champion</span>
+          <span class="date">2024</span>
+        </div>
+      </div>
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/Hkmg4M9r/9043baa375f34c5dfc237d3de682c23.jpg" data-caption="SONMUN 2024">
+        <img src="https://i.postimg.cc/Hkmg4M9r/9043baa375f34c5dfc237d3de682c23.jpg" alt="SONMUN 2024" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="SONMUN 2024" data-zh="SONMUN 2024">SONMUN 2024</span>
+          <span class="date">2024</span>
+        </div>
+      </div>
+      <div class="achievement-image-card lightbox-trigger" data-img="https://i.postimg.cc/632gN6fd/10f6f3d94e527d74c4772fb14c0b341.jpg" data-caption="Recitation Competition">
+        <img src="https://i.postimg.cc/632gN6fd/10f6f3d94e527d74c4772fb14c0b341.jpg" alt="Recitation Competition" loading="lazy">
+        <div class="caption">
+          <span class="title" data-en="Recitation Competition" data-zh="朗誦比賽">Recitation Competition</span>
+          <span class="date">2023</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section container">
+  <h2 class="section-title" data-en="get in touch" data-zh="聯繫我">get in touch</h2>
+  <div class="contact-content">
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <p><a href="mailto:allyloicham@gmail.com">allyloicham@gmail.com</a></p>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <p><a href="tel:+85363224789">(+853) 6322-4789</a></p>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-pin"></i>
+        <p data-en="Macau" data-zh="澳門">Macau</p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <form action="#" method="POST">
+        <div class="form-group">
+          <input type="text" name="name" placeholder="your name" data-en-placeholder="your name" data-zh-placeholder="你的名字" required>
+        </div>
+        <div class="form-group">
+          <input type="email" name="email" placeholder="your email" data-en-placeholder="your email" data-zh-placeholder="你的電子信箱" required>
+        </div>
+        <div class="form-group">
+          <textarea name="message" placeholder="your message" data-en-placeholder="your message" data-zh-placeholder="你想說的話" required></textarea>
+        </div>
+        <button type="submit" class="btn" style="width: 100%;" data-en="Send Message" data-zh="傳送訊息"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p><span class="art-emoji">✦</span> &copy; 2026 Ally Loi. <span data-en="All Rights Reserved." data-zh="版權所有。">All Rights Reserved.</span> <span class="art-emoji">✦</span></p>
+  </div>
+</footer>
+
+<script>
+  /**
+   * Tabbed Content with Expandable Menu & Language Toggle
+   */
+  document.addEventListener("DOMContentLoaded", function() {
+    // --- Get elements ---
+    const menuToggle = document.getElementById('menuToggle');
+    const expandableNav = document.getElementById('expandableNav');
+    const navLinks = document.querySelectorAll(".expandable-nav ul li a");
+    const heroButtons = document.querySelectorAll(".hero-buttons .btn");
+    const sections = document.querySelectorAll(".section, .hero");
+    const header = document.querySelector(".site-header");
+    const langToggle = document.getElementById('langToggle');
+    const langLabel = document.getElementById('langLabel');
+
+    // --- Profile Lightbox elements ---
+    const profileWrapper = document.getElementById('profileWrapper');
+
+    // --- Global Lightbox elements ---
+    const lightbox = document.getElementById('globalLightbox');
+    const lightboxImg = document.getElementById('globalLightboxImg');
+    const lightboxClose = document.getElementById('globalLightboxClose');
+    const lightboxCaption = document.getElementById('globalLightboxCaption');
+    const lightboxTriggers = document.querySelectorAll('.lightbox-trigger');
+
+    // --- Poster toggle ---
+    const posterToggle = document.getElementById('posterToggle');
+    const posterSection = document.getElementById('posterSection');
+
+    // --- Film toggle ---
+    const filmToggleBtn = document.getElementById('filmToggleBtn');
+    const filmContent = document.getElementById('filmContent');
+
+    // --- Open Global Lightbox function ---
+    function openLightbox(imgSrc, captionText) {
+      if (lightbox && lightboxImg) {
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = captionText || 'Enlarged image';
+        if (lightboxCaption) {
+          lightboxCaption.textContent = captionText || '';
+        }
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    // --- Close Global Lightbox function ---
+    function closeLightbox() {
+      if (lightbox) {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (lightboxImg) lightboxImg.src = '';
+        }, 300);
+      }
+    }
+
+    // --- Event listeners for all lightbox triggers ---
+    lightboxTriggers.forEach(function(trigger) {
+      trigger.addEventListener('click', function(e) {
+        e.stopPropagation();
+        let imgSrc = this.getAttribute('data-img');
+        let caption = this.getAttribute('data-caption');
+        
+        if (!imgSrc && this.tagName === 'IMG') {
+          imgSrc = this.getAttribute('src');
+          const posterSectionParent = this.closest('.poster-section');
+          if (posterSectionParent) {
+            const captionEl = posterSectionParent.querySelector('.poster-caption');
+            if (captionEl) {
+              caption = captionEl.textContent.trim();
+            }
+          }
+          if (!caption) {
+            caption = 'Poster Design';
+          }
+        }
+        
+        if (!imgSrc) {
+          const img = this.querySelector('img');
+          if (img) {
+            imgSrc = img.getAttribute('src');
+          }
+        }
+        
+        if (imgSrc) {
+          openLightbox(imgSrc, caption);
+        }
+      });
+    });
+
+    // Handle poster image if it wasn't caught
+    const posterImg = document.querySelector('.poster-section img');
+    if (posterImg && !posterImg.classList.contains('lightbox-trigger')) {
+      posterImg.classList.add('lightbox-trigger');
+      posterImg.setAttribute('data-img', posterImg.getAttribute('src'));
+      const posterCaptionEl = posterImg.closest('.poster-section')?.querySelector('.poster-caption');
+      if (posterCaptionEl) {
+        posterImg.setAttribute('data-caption', posterCaptionEl.textContent.trim());
+      } else {
+        posterImg.setAttribute('data-caption', 'Poster Design');
+      }
+    }
+
+    // --- Close lightbox events ---
+    if (lightboxClose) {
+      lightboxClose.addEventListener('click', closeLightbox);
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener('click', function(e) {
+        if (e.target === this) {
+          closeLightbox();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      }
+    });
+
+    // --- Profile photo lightbox ---
+    if (profileWrapper) {
+      profileWrapper.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const profileImg = this.querySelector('.profile-photo');
+        if (profileImg) {
+          const bgImage = window.getComputedStyle(profileImg).backgroundImage;
+          const urlMatch = bgImage.match(/url\(["']?([^"')]+)["']?\)/);
+          if (urlMatch && urlMatch[1]) {
+            openLightbox(urlMatch[1], 'Ally Loi - Profile Photo');
+          }
+        }
+      });
+    }
+
+    // --- Poster toggle functionality ---
+    if (posterToggle && posterSection) {
+      posterToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = posterSection.classList.toggle('open');
+        this.classList.toggle('active');
+        const span = this.querySelector('span');
+        if (span) {
+          if (isOpen) {
+            span.textContent = currentLang === 'en' ? 'Hide poster example' : '隱藏海報範例';
+          } else {
+            span.textContent = currentLang === 'en' ? 
+              (span.getAttribute('data-en') || 'View poster design example') : 
+              (span.getAttribute('data-zh') || '查看海報設計範例');
+          }
+        }
+      });
+    }
+
+    // --- Film toggle functionality ---
+    if (filmToggleBtn && filmContent) {
+      filmToggleBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const isOpen = filmContent.classList.toggle('open');
+        this.classList.toggle('active');
+        const span = this.querySelector('span');
+        if (span) {
+          if (isOpen) {
+            span.textContent = currentLang === 'en' ? 'Hide sample project' : '隱藏範例作品';
+          } else {
+            span.textContent = currentLang === 'en' ? 'View sample project' : '查看範例作品';
+          }
+        }
+      });
+    }
+
+    // --- Tab Switching Function ---
+    function switchTab(targetId) {
+      let cleanId = targetId;
+      if (targetId.startsWith("#")) {
+        cleanId = targetId.substring(1);
+      }
+      
+      const targetSection = document.getElementById(cleanId);
+      
+      if (!targetSection) {
+        console.warn(`Section with id "${cleanId}" not found`);
+        return;
+      }
+
+      sections.forEach(function(section) {
+        section.classList.remove("active-tab");
+      });
+
+      targetSection.classList.add("active-tab");
+
+      document.querySelectorAll(".expandable-nav ul li a").forEach(function(link) {
+        link.classList.remove("active-link");
+      });
+
+      const matchingLink = document.querySelector(`.expandable-nav ul li a[href="#${cleanId}"]`);
+      if (matchingLink) {
+        matchingLink.classList.add("active-link");
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "instant"
+      });
+
+      if (cleanId === "hero") {
+        header.classList.remove("scrolled");
+      } else {
+        header.classList.add("scrolled");
+      }
+
+      if (history.pushState) {
+        history.pushState(null, null, `#${cleanId}`);
+      }
+
+      if (window.innerWidth <= 780) {
+        expandableNav.classList.remove('open');
+        menuToggle.classList.remove('active');
+      }
+    }
+
+    // --- Language Switching Function ---
+    let currentLang = 'en';
+
+    function switchLanguage(lang) {
+      currentLang = lang;
+      
+      if (lang === 'en') {
+        langLabel.textContent = 'EN';
+        langToggle.innerHTML = '<i class="fas fa-globe"></i> <span id="langLabel">EN</span>';
+      } else {
+        langLabel.textContent = '中文';
+        langToggle.innerHTML = '<i class="fas fa-globe"></i> <span id="langLabel">中文</span>';
+      }
+
+      const translatableElements = document.querySelectorAll('[data-en][data-zh]');
+      translatableElements.forEach(function(el) {
+        if (lang === 'en') {
+          el.textContent = el.getAttribute('data-en');
+        } else {
+          el.textContent = el.getAttribute('data-zh');
+        }
+      });
+
+      const inputs = document.querySelectorAll('input[data-en-placeholder][data-zh-placeholder]');
+      inputs.forEach(function(input) {
+        if (lang === 'en') {
+          input.placeholder = input.getAttribute('data-en-placeholder');
+        } else {
+          input.placeholder = input.getAttribute('data-zh-placeholder');
+        }
+      });
+
+      const textareas = document.querySelectorAll('textarea[data-en-placeholder][data-zh-placeholder]');
+      textareas.forEach(function(textarea) {
+        if (lang === 'en') {
+          textarea.placeholder = textarea.getAttribute('data-en-placeholder');
+        } else {
+          textarea.placeholder = textarea.getAttribute('data-zh-placeholder');
+        }
+      });
+
+      const buttons = document.querySelectorAll('.btn[data-en][data-zh]');
+      buttons.forEach(function(btn) {
+        const span = btn.querySelector('span');
+        if (span) {
+          if (lang === 'en') {
+            span.textContent = btn.getAttribute('data-en');
+          } else {
+            span.textContent = btn.getAttribute('data-zh');
+          }
+        } else {
+          if (lang === 'en') {
+            btn.textContent = btn.getAttribute('data-en');
+          } else {
+            btn.textContent = btn.getAttribute('data-zh');
+          }
+        }
+      });
+
+      navLinks.forEach(function(link) {
+        if (lang === 'en') {
+          link.textContent = link.getAttribute('data-en');
+        } else {
+          link.textContent = link.getAttribute('data-zh');
+        }
+      });
+
+      document.querySelectorAll('.section-title').forEach(function(title) {
+        if (lang === 'en') {
+          title.textContent = title.getAttribute('data-en');
+        } else {
+          title.textContent = title.getAttribute('data-zh');
+        }
+        title.style.display = 'inline-block';
+      });
+
+      // Update poster toggle button text
+      if (posterToggle) {
+        const span = posterToggle.querySelector('span');
+        if (span) {
+          if (posterSection && posterSection.classList.contains('open')) {
+            span.textContent = lang === 'en' ? 'Hide poster example' : '隱藏海報範例';
+          } else {
+            span.textContent = lang === 'en' ? 
+              (span.getAttribute('data-en') || 'View poster design example') : 
+              (span.getAttribute('data-zh') || '查看海報設計範例');
+          }
+        }
+      }
+
+      // Update film toggle button text
+      if (filmToggleBtn) {
+        const span = filmToggleBtn.querySelector('span');
+        if (span) {
+          if (filmContent && filmContent.classList.contains('open')) {
+            span.textContent = lang === 'en' ? 'Hide sample project' : '隱藏範例作品';
+          } else {
+            span.textContent = lang === 'en' ? 'View sample project' : '查看範例作品';
+          }
+        }
+      }
+
+      // Update achievement captions
+      document.querySelectorAll('.achievement-image-card .caption .title').forEach(function(title) {
+        if (lang === 'en') {
+          title.textContent = title.getAttribute('data-en') || title.textContent;
+        } else {
+          title.textContent = title.getAttribute('data-zh') || title.textContent;
+        }
+      });
+
+      console.log(`🌐 Language switched to: ${lang === 'en' ? 'English' : 'Traditional Chinese'}`);
+    }
+
+    // --- Toggle Expandable Menu ---
+    if (menuToggle && expandableNav) {
+      menuToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const isOpen = expandableNav.classList.toggle('open');
+        this.classList.toggle('active');
+      });
+    }
+
+    // --- Language Toggle ---
+    if (langToggle) {
+      langToggle.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const newLang = currentLang === 'en' ? 'zh' : 'en';
+        switchLanguage(newLang);
+      });
+    }
+
+    // --- Navigation Link Click Handlers ---
+    navLinks.forEach(function(link) {
+      link.addEventListener("click", function(e) {
+        e.preventDefault();
+        const href = this.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          switchTab(href);
+        }
+      });
+    });
+
+    heroButtons.forEach(function(btn) {
+      btn.addEventListener("click", function(e) {
+        const href = this.getAttribute("href");
+        if (href && href.startsWith("#")) {
+          e.preventDefault();
+          switchTab(href);
+        }
+      });
+    });
+
+    // --- Close menu when clicking outside ---
+    document.addEventListener("click", function(e) {
+      const menuContainer = document.querySelector('.menu-container');
+      if (menuContainer && expandableNav) {
+        if (!menuContainer.contains(e.target) && !expandableNav.contains(e.target)) {
+          expandableNav.classList.remove('open');
+          menuToggle.classList.remove('active');
+        }
+      }
+    });
+
+    // --- Initialize ---
+    const currentHash = window.location.hash;
+    if (currentHash) {
+      const cleanHash = currentHash.substring(1);
+      const targetSection = document.getElementById(cleanHash);
+      if (targetSection) {
+        switchTab(currentHash);
+      } else {
+        switchTab("#hero");
+      }
+    } else {
+      switchTab("#hero");
+    }
+
+    switchLanguage('en');
+
+    window.addEventListener("popstate", function() {
+      const hash = window.location.hash;
+      if (hash) {
+        const cleanHash = hash.substring(1);
+        const targetSection = document.getElementById(cleanHash);
+        if (targetSection) {
+          switchTab(hash);
+        } else {
+          switchTab("#hero");
+        }
+      } else {
+        switchTab("#hero");
+      }
+    });
+
+    window.addEventListener("resize", function() {
+      if (window.innerWidth > 780 && expandableNav) {
+        expandableNav.classList.remove('open');
+        menuToggle.classList.remove('active');
+      }
+    });
+
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape") {
+        if (expandableNav && expandableNav.classList.contains('open')) {
+          expandableNav.classList.remove('open');
+          menuToggle.classList.remove('active');
+          menuToggle.focus();
+        }
+      }
+    });
+
+    if (menuToggle) {
+      menuToggle.addEventListener("keydown", function(e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    }
+
+    if (langToggle) {
+      langToggle.addEventListener("keydown", function(e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    }
+
+    console.log("✅ All systems initialized");
+  });
+</script>
+
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
